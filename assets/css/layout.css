@@ -1,0 +1,46 @@
+/* HostelFinder GH - Site header (menu, mobile menu) and footer. */
+
+/* ---------- Header ---------- */
+.site-header { background: var(--green-900); color: #fff; position: sticky; top: 0; z-index: 20; }
+.header-row { display: flex; align-items: center; gap: 20px; min-height: 64px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; font-size: 1.15rem; white-space: nowrap; }
+.brand:hover { color: #fff; }
+.brand b { color: var(--gold-500); }
+.main-nav { display: flex; align-items: center; gap: 4px; flex: 1; }
+.main-nav > a, .nav-account > a:not(.btn) {
+    color: #d9e8de; text-decoration: none; padding: 8px 12px; border-radius: 8px; font-size: .95rem; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 6px;
+}
+.main-nav > a:hover, .nav-account > a:not(.btn):hover { background: rgba(255,255,255,.08); color: #fff; }
+.main-nav a.is-active { color: #fff; background: rgba(255,255,255,.12); }
+.nav-account { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.nav-account .btn--ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.3); }
+.nav-account .btn--ghost:hover { background: rgba(255,255,255,.1); }
+.nav-account .btn:not(.btn--ghost) { background: var(--gold-500); border-color: var(--gold-500); color: var(--ink); }
+.who { display: inline-flex; align-items: center; gap: 6px; color: #fff; font-size: .95rem; }
+.who small { color: #9dbfaa; text-transform: capitalize; }
+.bell { position: relative; }
+.bell .count { position: absolute; top: 0; right: 0; }
+.count {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 19px; height: 19px; padding: 0 5px;
+    border-radius: 10px; background: var(--gold-500); color: var(--ink);
+    font-size: .72rem; font-weight: 700; line-height: 1;
+}
+.count--soft { background: var(--line-2); color: var(--ink-2); }
+.nav-open:focus-visible + .nav-toggle { outline: 2px solid #fff; outline-offset: 2px; }
+.nav-toggle { display: none; margin-left: auto; background: none; border: 1px solid rgba(255,255,255,.3); color: #fff; border-radius: 8px; padding: 8px; cursor: pointer; }
+.kente {
+    height: 6px;
+    background: repeating-linear-gradient(90deg,
+        var(--gold-500) 0 28px, var(--green-600) 28px 40px, var(--red-600) 40px 48px,
+        #111 48px 52px, var(--gold-500) 52px 64px, var(--green-600) 64px 72px);
+}
+/* ---------- Footer ---------- */
+.site-footer { background: var(--green-900); color: #c6dacd; padding: 40px 0 20px; font-size: .92rem; }
+.site-footer a { color: #e9f3ec; text-decoration: none; display: block; padding: 3px 0; }
+.site-footer a:hover { text-decoration: underline; color: #fff; }
+.site-footer h4 { color: #fff; font-size: .95rem; margin-bottom: 10px; }
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 28px; }
+.brand--light { display: inline-flex !important; margin-bottom: 10px; }
+.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; border-top: 1px solid rgba(255,255,255,.12); margin-top: 28px; padding-top: 16px; font-size: .82rem; color: #9dbfaa; }

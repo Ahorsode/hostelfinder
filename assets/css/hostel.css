@@ -1,0 +1,58 @@
+/* HostelFinder GH - Hostel details page: gallery, video, rooms, map and reviews. */
+
+/* ---------- Hostel page ---------- */
+.hostel-head { padding-top: 24px; }
+.hostel-title { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; flex-wrap: wrap; }
+.hostel-title h1 { margin-bottom: 4px; }
+.hostel-title p .icon { width: 16px; height: 16px; margin-right: 2px; }
+.hostel-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.rating-link { color: var(--ink); text-decoration: none; font-size: .92rem; display: inline-flex; align-items: center; gap: 6px; }
+.hostel-layout { display: grid; grid-template-columns: 1fr 330px; gap: 28px; align-items: start; margin-top: 12px; }
+.hostel-main { min-width: 0; }
+.hostel-side { position: sticky; top: 86px; }
+.side-card { padding: 22px; }
+.owner-line { display: flex; align-items: center; gap: 10px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line-2); }
+.owner-line b { display: block; }
+.safe-note { margin: 14px 0 0; font-size: .82rem; color: var(--ink-2); display: flex; gap: 8px; background: var(--gold-100); padding: 10px 12px; border-radius: 8px; }
+.safe-note .icon { color: var(--gold-600); }
+.block { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; margin-top: 20px; }
+.block h2 { display: flex; align-items: center; gap: 8px; }
+.gallery__main { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); background: var(--line-2); }
+.gallery__thumbs { display: flex; gap: 8px; margin-top: 8px; overflow-x: auto; padding-bottom: 4px; }
+.gallery__thumbs a { flex: none; display: block; width: 104px; height: 68px; border: 2px solid transparent; border-radius: 8px; overflow: hidden; opacity: .75; }
+.gallery__thumbs a.is-active, .gallery__thumbs a:hover { border-color: var(--green-600); opacity: 1; }
+.gallery__thumbs img { width: 100%; height: 100%; object-fit: cover; }
+.amenity-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+.amenity-grid li { display: flex; align-items: center; gap: 8px; font-size: .93rem; }
+.amenity-grid .has .icon { color: var(--green-600); }
+.amenity-grid .not { color: var(--ink-3); text-decoration: line-through; }
+.amenity-grid .not .icon { color: #c4c0b5; }
+.location-facts { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.location-facts p { display: flex; gap: 6px; align-items: center; margin-bottom: 12px; }
+.location-facts .icon { color: var(--green-600); }
+.map-frame { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); margin-bottom: 14px; background: var(--line-2); }
+.map-frame iframe { width: 100%; height: 320px; border: 0; display: block; }
+.video-frame { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; margin-top: 14px; background: #000; }
+.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+/* ---------- Reviews ---------- */
+.review-summary { display: flex; gap: 32px; align-items: center; margin-bottom: 18px; flex-wrap: wrap; }
+.review-score { display: grid; justify-items: start; gap: 2px; }
+.review-score b { font-size: 2.4rem; line-height: 1; }
+.review-bars { flex: 1; min-width: 220px; display: grid; gap: 4px; }
+.review-bar { display: grid; grid-template-columns: 36px 1fr 24px; gap: 8px; align-items: center; font-size: .82rem; color: var(--ink-2); }
+.review-bar .bar { height: 8px; background: var(--line-2); border-radius: 4px; overflow: hidden; }
+.review-bar .bar span { display: block; height: 100%; background: var(--gold-500); }
+.review-list { list-style: none; padding: 0; margin: 0; }
+.review { padding: 16px 0; border-top: 1px solid var(--line-2); }
+.review__head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.review__head > div { flex: 1; display: grid; }
+.review p { margin: 0; color: var(--ink-2); }
+.avatar { flex: none; width: 38px; height: 38px; border-radius: 50%; background: var(--green-100); color: var(--green-800); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
+.review-form { padding: 20px; margin-top: 16px; box-shadow: none; background: #fbfaf7; }
+.star-input { display: inline-flex; flex-direction: row-reverse; gap: 4px; margin-bottom: 12px; }
+.star-input input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.star-input label { cursor: pointer; color: #cfcab9; }
+.star-input label .icon { width: 30px; height: 30px; }
+.star-input input:checked ~ label, .star-input label:hover, .star-input label:hover ~ label { color: var(--gold-500); }
+.star-input input:checked ~ label .icon, .star-input label:hover .icon, .star-input label:hover ~ label .icon { fill: var(--gold-500); }
+.star-input input:focus-visible + label { outline: 3px solid var(--gold-500); border-radius: 4px; }

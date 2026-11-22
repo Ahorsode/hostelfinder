@@ -1,0 +1,13 @@
+/* HostelFinder GH - Log in and sign up pages. */
+
+/* ---------- Auth ---------- */
+.auth { display: flex; justify-content: center; padding-top: 40px; }
+.auth-card { width: 100%; max-width: 520px; padding: 30px; }
+.auth-switch { text-align: center; margin: 18px 0 0; font-size: .93rem; }
+.role-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+.role-option { color: var(--ink); text-decoration: none; }
+.role-option span { display: grid; gap: 2px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius-sm); cursor: pointer; }
+.role-option span .icon { color: var(--green-600); margin-bottom: 4px; }
+.role-option small { color: var(--ink-3); }
+.role-option:hover span { border-color: var(--green-600); }
+.role-option.is-active span { border-color: var(--green-600); background: var(--green-50); box-shadow: 0 0 0 1px var(--green-600); }

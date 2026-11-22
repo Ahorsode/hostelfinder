@@ -1,0 +1,149 @@
+/* HostelFinder GH - Hostel management (owner) and My hostel (student), with its own phone layouts. */
+
+/* =====================================================================
+   Hostel management (owner) + My hostel (student)
+   ===================================================================== */
+.manage-bar { padding-top: 24px; }
+.manage-bar__top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+.manage-bar h1 { margin: 0; }
+.eyebrow--dark { color: var(--gold-600); font-size: .85rem; margin-bottom: 4px; }
+.hostel-switch label { font-size: .88rem; color: var(--ink-2); }
+.manage-tabs { border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 20px; overflow-x: auto; flex-wrap: nowrap; }
+.manage-tabs a { white-space: nowrap; }
+.toolbar__right { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+.meter { display: block; height: 6px; background: var(--line-2); border-radius: 3px; overflow: hidden; margin: 6px 0 2px; }
+.meter > span { display: block; height: 100%; background: var(--green-600); border-radius: 3px; }
+.meter--lg { height: 10px; border-radius: 5px; margin-top: 14px; }
+.meter--inline { display: inline-block; width: 70px; vertical-align: middle; margin: 0; }
+.stat small { font-size: .78rem; }
+.stat--danger { border-color: #efc0ba; background: var(--red-100); }
+.stat--danger b { color: #8c2219; }
+.quick-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 4px; }
+.quick-actions--tight { margin: 0; }
+.section-head--tight { margin: 0 0 12px; }
+.section-head--tight h2 { font-size: 1.1rem; }
+
+.simple-list { list-style: none; padding: 0; margin: 0; }
+.simple-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 10px 0; border-top: 1px solid var(--line-2); }
+.simple-list li:first-child { border-top: 0; }
+.simple-list li > .muted { flex: 1; min-width: 140px; }
+.amount { font-weight: 700; white-space: nowrap; }
+.amount--owed { color: var(--red-600); }
+.amount--ok { color: var(--green-700); }
+.priority { display: inline-block; font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; letter-spacing: .03em; }
+.priority--low { background: var(--line-2); color: var(--ink-2); }
+.priority--medium { background: var(--blue-100); color: #1b4b7e; }
+.priority--high { background: var(--gold-100); color: #7a5600; }
+.priority--urgent { background: var(--red-600); color: #fff; }
+.tag-mini { display: inline-block; font-size: .68rem; font-weight: 700; padding: 1px 6px; border-radius: 4px; background: var(--green-100); color: var(--green-800); margin-left: 4px; vertical-align: 1px; }
+.badge--open { background: var(--blue-100); color: #1b4b7e; }
+.badge--in_progress { background: var(--gold-100); color: #7a5600; }
+.badge--resolved { background: var(--green-100); color: var(--green-800); }
+
+.rent-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.rent-summary > div { display: grid; }
+.rent-summary b { font-size: 1.35rem; }
+.pay-form { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line-2); }
+.pay-form h2 { font-size: 1.1rem; }
+.field-row--4 { grid-template-columns: 1fr 1.2fr 1fr 1.2fr; }
+.pad--head { padding-bottom: 0; margin-bottom: 4px; font-size: 1.1rem; }
+.summary-list--flush { margin: 0; }
+.summary-list--flush div:first-child { border-top: 0; }
+.two-col > div > form.card, .two-col > aside > form.card { margin-bottom: 16px; }
+
+/* Room board */
+.room-board { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+.room-tile { padding: 12px 14px; box-shadow: none; }
+.room-tile.is-full { background: #fbfaf7; }
+.room-tile__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+.room-tile__head b { font-size: 1.05rem; }
+.beds { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+.bed { font-size: .85rem; padding: 5px 8px; border-radius: 6px; border-left: 4px solid; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bed a { text-decoration: none; }
+.bed--taken { background: var(--bg); border-color: var(--ink-3); }
+.bed--taken a { color: var(--ink); }
+.bed--free { background: var(--green-50); border-color: var(--green-600); }
+.bed--free a { color: var(--green-700); }
+.bed--over { background: var(--red-100); border-color: var(--red-600); }
+.dot-owed { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--red-600); vertical-align: 1px; }
+.room-tile__del { margin-top: 8px; }
+
+/* Repair tickets */
+.ticket-list { display: grid; gap: 12px; }
+.ticket { display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 16px 18px; border-left: 5px solid var(--line); }
+.ticket--urgent { border-left-color: var(--red-600); }
+.ticket--high { border-left-color: var(--gold-500); }
+.ticket--medium { border-left-color: var(--blue-600); }
+.ticket__top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 6px; }
+.ticket h3 { margin-bottom: 4px; }
+.ticket p { margin-bottom: 4px; }
+.ticket__form { display: grid; gap: 6px; align-content: start; width: 190px; }
+.ticket__form select, .ticket__form input[type=number] { padding: 7px 9px; }
+
+/* Finance chart (pairs of bars) */
+.legend { display: flex; gap: 16px; font-size: .82rem; color: var(--ink-2); margin-bottom: 10px; }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+.legend__in::before { background: var(--green-600); }
+.legend__out::before { background: var(--gold-500); }
+.bar-chart--pairs { gap: 14px; }
+.bar-pair { display: flex; gap: 3px; align-items: flex-end; height: 100%; width: 100%; justify-content: center; }
+.bar-pair .bar-chart__bar { width: 45%; max-width: 30px; }
+.bar-chart .bar--out { background: var(--gold-500); }
+.bar-chart__col:hover .bar--in { background: var(--green-800); }
+.bar-chart__col:hover .bar--out { background: var(--gold-600); }
+.table--compact th, .table--compact td { padding: 8px 10px; }
+
+/* Notices */
+.notice-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.notice { padding: 14px 16px; }
+.notice p { margin: 6px 0; }
+.notice__head { display: flex; justify-content: space-between; gap: 10px; }
+.notice--flat { padding: 10px 0; border-top: 1px solid var(--line-2); }
+.notice--flat:first-of-type { border-top: 0; }
+
+/* My hostel (student) */
+.my-hostel { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; align-items: start; margin-bottom: 28px; }
+.my-hostel .card { margin-bottom: 16px; }
+.my-hostel h2 a { color: var(--ink); text-decoration: none; }
+.my-hostel h3 { margin-top: 20px; font-size: 1rem; }
+.room-number { font-size: 1.1rem; margin-bottom: 4px; }
+.room-number b { color: var(--green-700); font-size: 1.4rem; }
+
+/* Printable receipt */
+.receipt-page { background: var(--bg); padding: 32px 16px; display: block; }
+.receipt { max-width: 640px; margin: 0 auto; padding: 32px; }
+.receipt__head { display: flex; justify-content: space-between; gap: 20px; border-bottom: 3px solid var(--green-700); padding-bottom: 16px; margin-bottom: 20px; }
+.receipt__head h1 { font-size: 1.5rem; margin-bottom: 4px; }
+.receipt__no { display: grid; text-align: right; }
+.receipt__no b { font-size: 1.2rem; }
+.receipt__amount { font-size: 1.15rem; }
+.receipt__amount b { color: var(--green-800); }
+.receipt__foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 24px; border-top: 1px dashed var(--line); padding-top: 14px; }
+.receipt__foot p { margin: 0; }
+@media print {
+    .no-print { display: none !important; }
+    .receipt-page { background: #fff; padding: 0; }
+    .receipt { box-shadow: none; border: 0; }
+}
+
+@media (max-width: 1000px) {
+    .my-hostel { grid-template-columns: 1fr; }
+    .field-row--4 { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+    .ticket { grid-template-columns: 1fr; }
+    .ticket__form { width: 100%; grid-template-columns: 1fr 1fr; }
+    .ticket__form .check, .ticket__form .btn { grid-column: span 2; }
+    .rent-summary b { font-size: 1.1rem; }
+    .field-row--4 { grid-template-columns: 1fr; }
+    .receipt { padding: 20px; }
+    .receipt__head { flex-direction: column; }
+    .receipt__no { text-align: left; }
+    .residents-table thead { display: none; }
+    .residents-table tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--line-2); }
+    .residents-table td { display: flex; justify-content: space-between; gap: 12px; border: 0; padding: 4px 14px; text-align: right; }
+    .residents-table td[data-label]::before { content: attr(data-label); flex: none; width: 74px; font-weight: 600; color: var(--ink-3); font-size: .82rem; text-align: left; }
+    .residents-table td > div { flex: 1; text-align: right; min-width: 0; }
+    .residents-table td.t-right { justify-content: flex-end; padding-top: 8px; }
+}

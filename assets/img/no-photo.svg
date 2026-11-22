@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#ecebe5"/>
+  <path d="M330 270 400 215l70 55v70H330z" fill="none" stroke="#b9b5a8" stroke-width="10" stroke-linejoin="round"/>
+  <text x="400" y="390" font-family="Segoe UI, Arial, sans-serif" font-size="26" fill="#8f8b80" text-anchor="middle">No photo yet</text>
+</svg>

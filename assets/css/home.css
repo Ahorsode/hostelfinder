@@ -1,0 +1,26 @@
+/* HostelFinder GH - Home page: hero, how it works, campuses, owner call-to-action. */
+
+/* ---------- Hero ---------- */
+.hero { background: var(--green-800); color: #fff; padding: 56px 0 64px; }
+.hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+.eyebrow { color: var(--gold-500); font-weight: 600; margin-bottom: 10px; }
+.hero h1 { font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.1; margin-bottom: 18px; letter-spacing: -.02em; }
+.lead { font-size: 1.1rem; color: #d4e6da; max-width: 560px; }
+.hero-points { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 10px 22px; color: #e9f3ec; }
+.hero-points li { display: inline-flex; align-items: center; gap: 8px; }
+.hero-points .icon { color: var(--gold-500); }
+.search-card { padding: 24px; color: var(--ink); }
+.search-card h2 { font-size: 1.2rem; }
+/* ---------- Steps, campuses, owner CTA ---------- */
+.steps { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.steps li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+.steps p { color: var(--ink-2); margin: 0; }
+.step-no { display: inline-flex; width: 34px; height: 34px; align-items: center; justify-content: center; border-radius: 50%; background: var(--gold-500); font-weight: 700; margin-bottom: 12px; }
+.campus-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin-top: 16px; }
+.campus-tile { padding: 16px 18px; text-decoration: none; color: var(--ink); display: grid; gap: 2px; transition: border-color .15s; }
+.campus-tile:hover { border-color: var(--green-600); color: var(--ink); }
+.campus-tile b { font-size: 1.1rem; color: var(--green-700); }
+.campus-tile span { font-size: .88rem; color: var(--ink-2); }
+.campus-tile small { color: var(--ink-3); margin-top: 6px; }
+.owner-cta { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 28px 32px; border-left: 6px solid var(--gold-500); }
+.owner-cta p { margin: 0; color: var(--ink-2); max-width: 620px; }

@@ -1,0 +1,69 @@
+/* HostelFinder GH - Owner and admin dashboards, analytics charts and the SMS/e-mail outbox. */
+
+/* ---------- Dashboards ---------- */
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; margin-top: 8px; }
+.stat { padding: 16px 18px; text-decoration: none; color: var(--ink); display: grid; gap: 4px; }
+a.stat:hover { border-color: var(--green-600); color: var(--ink); }
+.stat span { font-size: .85rem; color: var(--ink-2); }
+.stat b { font-size: 1.7rem; line-height: 1.1; color: var(--green-800); }
+.stat--alert { border-color: var(--gold-500); background: var(--gold-100); }
+.owner-hostels { display: grid; gap: 14px; }
+.owner-hostel { display: grid; grid-template-columns: 180px 1fr; overflow: hidden; }
+.owner-hostel > img { width: 100%; height: 100%; min-height: 140px; object-fit: cover; }
+.owner-hostel__body { padding: 16px 20px; }
+.owner-hostel__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.owner-hostel__top h3 { margin: 0; font-size: 1.15rem; }
+.owner-hostel .alert { margin: 8px 0 10px; }
+.owner-hostel__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.tabs { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 14px; }
+.toolbar .tabs { margin-bottom: 0; }
+.page-head--row .tabs { margin-bottom: 0; }
+.tabs a { padding: 7px 12px; border-radius: 8px; text-decoration: none; color: var(--ink-2); font-size: .9rem; display: inline-flex; align-items: center; gap: 6px; border: 1px solid transparent; }
+.tabs a:hover { background: var(--surface); border-color: var(--line); }
+.tabs a.is-active { background: var(--surface); border-color: var(--line); color: var(--ink); font-weight: 600; box-shadow: var(--shadow); }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.two-col--wide-left { grid-template-columns: 1.6fr 1fr; }
+.two-col > div > .card, .two-col > aside > .card { margin-bottom: 16px; }
+.photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+.photo-grid--sm { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.photo-tile { margin: 0; overflow: hidden; }
+.photo-tile img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
+.photo-tile.card img { border-radius: 0; }
+.photo-tile figcaption { padding: 8px 10px; font-size: .85rem; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.photo-tile__actions { display: inline-flex; gap: 10px; }
+.add-room { margin-top: 20px; }
+.checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: .92rem; }
+.checklist li { padding: 8px 12px 8px 34px; border-radius: 8px; position: relative; }
+.checklist li::before { position: absolute; left: 12px; font-weight: 800; }
+.checklist .ok { background: var(--green-50); }
+.checklist .ok::before { content: "✓"; color: var(--green-600); }
+.checklist .warn { background: var(--gold-100); }
+.checklist .warn::before { content: "!"; color: var(--gold-600); }
+.checklist .info { background: var(--bg); }
+.checklist .info::before { content: "○"; color: var(--ink-3); }
+.decision-form { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line-2); }
+
+/* Analytics charts (pure CSS bars) */
+.chart-card { padding: 20px 22px; margin-top: 20px; }
+.bar-chart { display: flex; align-items: flex-end; gap: 4px; height: 200px; padding-bottom: 22px; border-bottom: 1px solid var(--line); margin-bottom: 10px; }
+.bar-chart__col { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; position: relative; min-width: 0; }
+.bar-chart__bar { width: 100%; max-width: 34px; background: var(--green-600); border-radius: 4px 4px 0 0; min-height: 2px; }
+.bar-chart__col:hover .bar-chart__bar { background: var(--gold-500); }
+.bar-chart__col small { position: absolute; bottom: -22px; font-size: .7rem; color: var(--ink-3); white-space: nowrap; }
+.bar-chart--dense { gap: 1px; }
+.hbar-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.hbar-list__label { font-size: .92rem; }
+.hbar { height: 10px; background: var(--line-2); border-radius: 5px; overflow: hidden; margin: 5px 0 3px; }
+.hbar span { display: block; height: 100%; background: var(--gold-500); border-radius: 5px; min-width: 2px; }
+
+/* Outbox */
+.outbox-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.outbox-item { padding: 14px 18px; }
+.outbox-item__head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 6px; }
+.outbox-item__head time { margin-left: auto; }
+.outbox-item__body { margin: 0; font-size: .92rem; color: var(--ink-2); white-space: pre-line; }
+.channel { display: inline-flex; align-items: center; gap: 5px; font-size: .75rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
+.channel .icon { width: 14px; height: 14px; }
+.channel--sms { background: var(--gold-100); color: #7a5600; }
+.channel--email { background: var(--blue-100); color: #1b4b7e; }

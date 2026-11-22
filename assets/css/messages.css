@@ -1,0 +1,35 @@
+/* HostelFinder GH - Chat and notifications. */
+
+/* ---------- Chat ---------- */
+.chat-layout { display: grid; grid-template-columns: 320px 1fr; gap: 16px; height: min(640px, calc(100vh - 200px)); min-height: 440px; }
+.chat-list { overflow-y: auto; }
+.chat-item { display: flex; gap: 10px; align-items: center; padding: 14px 16px; text-decoration: none; color: var(--ink); border-bottom: 1px solid var(--line-2); }
+.chat-item:hover { background: var(--bg); color: var(--ink); }
+.chat-item.is-active { background: var(--green-50); box-shadow: inset 3px 0 0 var(--green-600); }
+.chat-item__text { flex: 1; min-width: 0; display: grid; }
+.chat-item__text small { color: var(--green-700); font-size: .8rem; }
+.chat-item__text .small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chat-panel { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.chat-panel .empty-state { margin: auto; }
+.chat-head { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line-2); }
+.chat-head > div { display: grid; }
+.chat-refresh { margin-left: auto; }
+.chat-back { display: none; }
+.chat-thread { flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 10px; background: #fbfaf7; }
+.msg { max-width: 75%; padding: 10px 14px; border-radius: 14px; }
+.msg p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.msg time { display: block; font-size: .72rem; margin-top: 4px; opacity: .7; }
+.msg--mine { align-self: flex-end; background: var(--green-700); color: #fff; border-bottom-right-radius: 4px; }
+.msg--theirs { align-self: flex-start; background: var(--surface); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+.chat-form { display: flex; gap: 10px; padding: 12px; border-top: 1px solid var(--line-2); }
+.chat-form textarea { min-height: 44px; max-height: 140px; }
+/* ---------- Notifications ---------- */
+.notif-list { list-style: none; padding: 0; margin: 0; overflow: hidden; }
+.notif-list li + li { border-top: 1px solid var(--line-2); }
+.notif-list a { display: flex; gap: 12px; align-items: baseline; padding: 14px 18px; color: var(--ink-2); text-decoration: none; }
+.notif-list a:hover { background: var(--bg); }
+.notif-list .is-unread a { color: var(--ink); font-weight: 600; background: var(--green-50); }
+.notif-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: transparent; transform: translateY(-1px); }
+.is-unread .notif-dot { background: var(--green-600); }
+.notif-text { flex: 1; }
+.notif-list time { white-space: nowrap; font-weight: 400; }

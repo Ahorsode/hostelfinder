@@ -1,0 +1,64 @@
+/* HostelFinder GH - Phone and tablet layouts for the pages above. */
+
+/* =====================================================================
+   Responsive
+   ===================================================================== */
+@media (max-width: 1000px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+    .hostel-layout { grid-template-columns: 1fr; }
+    .hostel-side { position: static; order: -1; }
+    .search-layout { grid-template-columns: 1fr; }
+    .filters { position: static; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .two-col, .two-col--wide-left { grid-template-columns: 1fr; }
+    .field-row--5 { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 860px) {
+    .nav-toggle { display: inline-flex; }
+    .main-nav {
+        display: none; position: absolute; left: 0; right: 0; top: 64px;
+        flex-direction: column; align-items: stretch; gap: 2px;
+        background: var(--green-900); padding: 10px 16px 16px; border-top: 1px solid rgba(255,255,255,.1);
+    }
+    .nav-open:checked ~ .main-nav { display: flex; }
+    .nav-account { margin: 8px 0 0; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.12); flex-wrap: wrap; }
+    .header-row { position: relative; }
+    .checkout { grid-template-columns: 1fr; }
+    .checkout__summary { order: -1; }
+    .steps { grid-template-columns: 1fr; }
+    .chat-layout { grid-template-columns: 1fr; height: auto; }
+    .chat-layout.has-active .chat-list { display: none; }
+    .chat-layout:not(.has-active) .chat-panel { display: none; }
+    .chat-panel { height: calc(100vh - 190px); min-height: 420px; }
+    .chat-back { display: inline-flex; color: var(--ink); }
+}
+
+@media (max-width: 640px) {
+    body { font-size: 15px; }
+    .hero { padding: 36px 0 40px; }
+    .field-row, .field-row--5 { grid-template-columns: 1fr; gap: 0; }
+    .field-row--tight { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .pay-methods { grid-template-columns: 1fr; }
+    .role-switch { grid-template-columns: 1fr; }
+    .booking, .owner-hostel { grid-template-columns: 1fr; }
+    .booking__img, .owner-hostel > img { height: 160px; min-height: 0; }
+    .owner-cta { flex-direction: column; align-items: flex-start; padding: 22px; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .map-frame iframe { height: 260px; }
+    .block { padding: 18px; }
+    .auth-card, .form-card, .checkout__form { padding: 20px; }
+    .msg { max-width: 88%; }
+
+    /* Tables turn into stacked cards on phones */
+    .rooms-table thead, .room-edit-table thead, .bookings-table thead { display: none; }
+    .rooms-table tr, .room-edit-table tr, .bookings-table tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--line-2); }
+    .rooms-table td, .room-edit-table td, .bookings-table td { display: flex; justify-content: space-between; gap: 12px; border: 0; padding: 4px 14px; text-align: right; }
+    .rooms-table td[data-label]::before, .room-edit-table td[data-label]::before, .bookings-table td[data-label]::before {
+        content: attr(data-label); font-weight: 600; color: var(--ink-3); font-size: .82rem; text-align: left;
+    }
+    .room-edit-table td input, .room-edit-table td select { max-width: 60%; min-width: 0 !important; }
+    .bookings-table td[data-label]::before { flex: none; width: 74px; }
+    .bookings-table td > div { flex: 1; text-align: right; min-width: 0; }
+    .rooms-table td.t-right, .room-edit-table td.t-right, .bookings-table td.t-right { justify-content: flex-end; padding-top: 8px; }
+}

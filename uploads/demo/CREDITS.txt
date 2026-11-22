@@ -1,0 +1,129 @@
+HostelFinder GH - photo credits
+================================
+
+The photos in this folder are STAND-IN pictures for the demo hostels in
+database/seed.sql. The demo hostels are made up, so these are NOT
+pictures of those hostels. They are free-licence photos from Wikimedia Commons.
+
+Before go-live: replace them with each owner's real photos
+(Owner > Photos page), or keep them only for a demo.
+
+Licences:
+- CC0 / Public domain: free to use, no credit needed.
+- CC BY: free to use, but you must credit the author and link the licence.
+- CC BY-SA: same as CC BY, and if you edit the photo, the edited photo must
+  use the same licence.
+The credit must be visible to people who use the site (for example a
+"Photo credits" link in the footer that opens this file:
+/uploads/demo/CREDITS.txt).
+
+h1-1.jpg
+  Source:  https://commons.wikimedia.org/wiki/File:Residential_storey_building.jpg
+  Author:  Kwameghana
+  Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+
+h1-2.jpg
+  Source:  https://commons.wikimedia.org/wiki/File:IITB_Hostel_room_in_hostel_1.JPG
+  Author:  Prateek Karandikar
+  Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+
+h1-3.jpg
+  Source:  https://commons.wikimedia.org/wiki/File:Hostel-garant-kitchen.jpg
+  Author:  Станислав Митяев
+  Licence: CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+
+h2-1.jpg
+  Source:  https://commons.wikimedia.org/wiki/File:Modern_residential_building.jpg
+  Author:  Kwameghana
+  Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+
+h2-2.jpg
+  Source:  https://commons.wikimedia.org/wiki/File:Bed_in_hotel_room_3.jpg
+  Author:  Kurt Kaiser
+  Licence: CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+
+h2-3.jpg
+  Source:  https://commons.wikimedia.org/wiki/File:Modern_Kitchen_1.jpg
+  Author:  Kwameghana
+  Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+
+h3-1.jpg
+  Source:  https://commons.wikimedia.org/wiki/File:Yellow_storey_building.jpg
+  Author:  Fquasie
+  Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+
+h3-2.jpg
+  Source:  https://commons.wikimedia.org/wiki/File:Budget_Backpackers_room_(542725264).jpg
+  Author:  Aigars Mahinovs from Riga, Latvia
+  Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0)
+
+h3-3.jpg
+  Source:  https://commons.wikimedia.org/wiki/File:Kitchen_at_Destino26_hostel_in_Montevideo.jpg
+  Author:  Mx. Granger
+  Licence: CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+
+h4-1.jpg
+  Source:  https://commons.wikimedia.org/wiki/File:Residential_building_in_Accra.jpg
+  Author:  Kwameghana
+  Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+
+h4-2.jpg
+  Source:  https://commons.wikimedia.org/wiki/File:Twin_room_in_a_German_youth_hostel_with_single_beds_and_wardrobe_A.jpg
+  Author:  Profpcde
+  Licence: CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+
+h4-3.jpg
+  Source:  https://commons.wikimedia.org/wiki/File:Hostel_International_San_Diego_Downtown_kitchen_02.jpg
+  Author:  Rosiestep
+  Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+
+h5-1.jpg
+  Source:  https://commons.wikimedia.org/wiki/File:Two_Storey_House_in_Accra_2.jpg
+  Author:  Gkbediako
+  Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+
+h5-2.jpg
+  Source:  https://commons.wikimedia.org/wiki/File:Cleveland_Hostel_room.jpg
+  Author:  Sumanah
+  Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+
+h5-3.jpg
+  Source:  https://commons.wikimedia.org/wiki/File:Kitchen_The_Secret_Garden_Krak%C3%B3w_hostel_2016.jpg
+  Author:  Adrian Grycuk
+  Licence: CC BY-SA 3.0 pl (https://creativecommons.org/licenses/by-sa/3.0/pl/deed.en)
+
+h6-1.jpg
+  Source:  https://commons.wikimedia.org/wiki/File:Residential_storey_building_in_Akwapim_Mampong.jpg
+  Author:  Kwameghana
+  Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+
+h6-2.jpg
+  Source:  https://commons.wikimedia.org/wiki/File:Hostel_6-bed_dorm_room,_Kuching,_Malaysia.jpg
+  Author:  Sgroey
+  Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0)
+
+h6-3.jpg
+  Source:  https://commons.wikimedia.org/wiki/File:Hostal_La_Candelaria_Valladolid,_Yucat%C3%A1n_kitchen_2.jpg
+  Author:  Sasha India
+  Licence: CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+
+h7-1.jpg
+  Source:  https://commons.wikimedia.org/wiki/File:A_Storey_building.jpg
+  Author:  Fquasie
+  Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+
+h7-2.jpg
+  Source:  https://commons.wikimedia.org/wiki/File:Twin_room_in_a_German_youth_hostel_with_single_beds_and_wardrobe_B.jpg
+  Author:  Profpcde
+  Licence: CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+
+h8-1.jpg
+  Source:  https://commons.wikimedia.org/wiki/File:Two_Storey_House_in_Accra.jpg
+  Author:  Gkbediako
+  Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+
+h8-2.jpg   (500 px wide: the bigger size could not be downloaded)
+  Source:  https://commons.wikimedia.org/wiki/File:Room_sample_of_Univ._of_Tsukuba_Hirasuna_residence.jpg
+  Author:  Miyuki Meinaka
+  Licence: Public domain
+
