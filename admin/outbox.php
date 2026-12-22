@@ -25,8 +25,8 @@ require __DIR__ . '/../includes/header.php';
     <div>
         <h1>SMS &amp; e-mail outbox</h1>
         <p class="muted">
-            <?php if (NOTIFY_LIVE): ?>Live mode: messages are sent to real phones and inboxes.
-            <?php else: ?>Demo mode: messages are <b>simulated</b> and only saved here. Set <code>NOTIFY_LIVE</code> in <code>includes/config.php</code> and add an SMS provider to send them for real.<?php endif; ?>
+            <?php if (SMS_DRY_RUN): ?>SMS dry-run is on: SMS messages are logged here, not sent.
+            <?php else: ?>SMS messages are queued for background delivery. E-mail delivery is controlled separately by <code>NOTIFY_LIVE</code>.<?php endif; ?>
         </p>
     </div>
     <form method="post">
@@ -48,12 +48,17 @@ require __DIR__ . '/../includes/header.php';
                 <li class="card outbox-item">
                     <div class="outbox-item__head">
                         <span class="channel channel--<?= e($o['channel']) ?>"><?= icon($o['channel'] === 'sms' ? 'phone' : 'mail') ?><?= $o['channel'] === 'sms' ? 'SMS' : 'E-mail' ?></span>
+                        <?php if ($o['message_type']): ?><span class="muted small"><?= e(str_replace('_', ' ', $o['message_type'])) ?></span><?php endif; ?>
                         <b><?= e($o['recipient']) ?></b>
                         <span class="muted small"><?= e($o['full_name'] ?? '') ?></span>
                         <?= status_badge($o['status']) ?>
-                        <time class="muted small"><?= e(fmt_date($o['created_at'], 'j M Y, H:i')) ?></time>
+                        <time class="muted small">
+                            <?= e(fmt_date($o['sent_at'] ?: $o['created_at'], 'j M Y, H:i')) ?>
+                            <?= $o['provider_message_id'] ? ' · Provider ID ' . e($o['provider_message_id']) : '' ?>
+                        </time>
                     </div>
                     <?php if ($o['subject']): ?><p class="small"><b><?= e($o['subject']) ?></b></p><?php endif; ?>
+                    <?php if ($o['last_error']): ?><p class="error small"><?= e($o['last_error']) ?></p><?php endif; ?>
                     <p class="outbox-item__body"><?= nl2br(e($o['message'])) ?></p>
                 </li>
             <?php endforeach; ?>

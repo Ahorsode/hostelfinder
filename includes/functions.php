@@ -27,6 +27,8 @@ require_once __DIR__ . '/lib/urls.php';
 require_once __DIR__ . '/lib/output.php';
 require_once __DIR__ . '/lib/auth.php';
 require_once __DIR__ . '/lib/ghana.php';
+require_once __DIR__ . '/lib/sms.php';
 require_once __DIR__ . '/lib/hostels.php';
+require_once __DIR__ . '/lib/bookings.php';
 require_once __DIR__ . '/lib/notifications.php';
 require_once __DIR__ . '/lib/management.php';

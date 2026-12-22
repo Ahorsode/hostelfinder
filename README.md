@@ -50,7 +50,7 @@ Delete or change these accounts before putting the site online.
 | 10 | Payment integration         | MTN MoMo, Telecel Cash (Vodafone Cash), AirtelTigo Money and card; payment records with references            | `pay.php` |
 | 11 | Admin verification          | New or changed hostels stay hidden until an admin checks them (checklist, duplicate-address check) and approves | `admin/hostels.php` |
 | 12 | Booking management          | Owner confirms or declines; confirming takes a bed out of availability automatically                            | `owner/bookings.php` |
-| 13 | Notifications               | Bell icon + SMS + e-mail for bookings, payments, confirmations, verification and move-in reminders              | `includes/lib/notifications.php` (`notify()`), `notifications.php`, `admin/outbox.php`, `cron/reminders.php` |
+| 13 | Notifications               | Bell icon + queued SMS + e-mail for registration, payments, booking updates and move-in reminders              | `includes/lib/notifications.php` (`notify()`), `includes/lib/sms.php`, `admin/sms.php`, `admin/outbox.php`, `cron/send_sms.php` |
 | 14 | Reports & analytics         | Page views per day (chart), bookings, conversion rate, fees received, occupancy, most popular rooms             | `owner/analytics.php` |
 | 15 | Map integration             | Google Maps of the hostel + "Directions to campus" button; distance worked out from GPS coordinates            | `hostel.php`, `owner/hostel_edit.php` |
 
@@ -71,7 +71,7 @@ Owners open **Management** in the top menu. It runs the hostel day to day, after
 
 Try it: log in as `owner@hostelfinder.test` (Akwaaba Court and Sankofa Residence have demo residents, rooms, payments, repairs and expenses), then as `student@hostelfinder.test` and open **My hostel**.
 
-> **Already imported the database before?** Import `database/schema.sql` and then `database/seed.sql` again to get the latest tables. This resets the demo data.
+> **Already have a database?** Do not re-import `database/schema.sql`; it drops all existing tables and demo data. Back up the database, then run `database/migrations/20261222_sms_notifications.sql` once. This project does not run database migrations automatically.
 
 Ghana-specific touches: GhanaPost GPS digital addresses, Ghana phone number checks (`024…`, `+233…`), cedi prices per academic year, MoMo networks, power-backup and 24/7 water as amenities.
 
@@ -84,11 +84,51 @@ Two things need paid accounts with outside companies, so in this student version
   - Test card: `4242 4242 4242 4242`, any future expiry, any 3-digit CVV.
   - Only the last 4 card digits are saved. The CVV is never saved.
   - To go live you would send the student to a Ghana payment gateway such as Paystack or Hubtel (both support MoMo and cards). The comments at the top of `pay.php` explain where.
-- **SMS and e-mail** (`NOTIFY_LIVE = false`). Messages are saved to the admin **SMS & e-mail** page instead of being sent. In-app notifications (the bell) are real. To go live, set `NOTIFY_LIVE` to `true` (e-mails use PHP `mail()`) and add your SMS provider's API call inside `send_sms()` in `includes/lib/notifications.php`.
+- **SMS and e-mail:** SMS is safe by default (`SMS_DRY_RUN=true`), which records simulated messages in the admin outbox without calling a provider. Live SMS is queued and sent by a CLI worker. E-mail delivery is still controlled by `NOTIFY_LIVE` and PHP `mail()`. In-app notifications (the bell) are real.
 
 **Move-in reminders:** students moving in within 3 days get a reminder. An admin can press *Send move-in reminders now*, or you can run `php cron/reminders.php` once a day with Windows Task Scheduler.
 
 Campus coordinates in the demo data are approximate.
+
+### Arkesel SMS setup
+
+The SMS adapter uses Arkesel's [official API v2 documentation](https://developers.arkesel.com) and [SMS API overview](https://arkesel.com/developer-api/sms-api/). The API key is sent only in the `api-key` HTTP header. Ghana numbers accepted by the existing validator are sent as digits only, for example `024 123 4567` becomes `233241234567` (no leading `+`).
+
+Automatic SMS is wired for registration, successful payment and booking status updates. A booking created before payment does not currently trigger its own SMS; that pre-payment event is intentionally skipped.
+
+1. Back up the database and import `database/migrations/20261222_sms_notifications.sql` once into the existing `hostelfinder` database. The migration adds queue, retry, idempotency, opt-out and secure-action-token fields. It is not run automatically.
+2. From the project root, run `Copy-Item .env.example .env` in PowerShell and edit `.env`. Add your own Arkesel API key there; never put it in PHP, HTML, source control or logs. The plain-PHP loader in `includes/config.php` reads the project-root `.env` on each request, while already-defined operating-system environment variables take precedence.
+3. Set `APP_URL` to the canonical site base URL, including the install path, such as `https://hostelfinder.example` or (for local XAMPP) `http://localhost/hostelfinder`. Live SMS requires HTTPS for public sites so action tokens are not sent over plaintext HTTP.
+4. Keep `SMS_DRY_RUN=true` while checking the admin composer and outbox. This application dry-run only logs messages; it does not call Arkesel. Arkesel separately documents a `sandbox: true` API option, which records test requests at Arkesel without delivering them to phones; this app does not enable that option.
+5. Before a real message, ensure `VictorAPP` is approved/enabled as a sender ID in your Arkesel account and that the account has SMS credit. The official docs describe sender ID review; an unapproved sender can be rejected.
+
+`SMS_RATE_LIMIT_PER_MINUTE` defaults to 10 provider requests per minute across the worker, and `SMS_CAMPAIGN_RECIPIENT_LIMIT` defaults to 100 selected recipients per admin campaign. Transactional messages are sent before promotional campaigns. Arkesel's published send endpoint does not specify a send-rate ceiling or segment/billing formula; the composer therefore shows standard GSM-7/UCS-2 segment estimates, not guaranteed Arkesel billing counts.
+
+Timeouts or malformed/ambiguous provider responses are recorded as **Unknown** and are not retried automatically. The documented HTTP 500 error is retried with backoff, up to three attempts total; documented authentication, balance, gateway and validation errors are not retried. Check the Arkesel SMS history before manually retrying an Unknown item.
+
+### Send one real test SMS to your own number
+
+After the migration and Arkesel setup:
+
+1. Create or use one active **student** account whose Ghana phone number is your own. Sign in as an admin and open **Compose SMS**.
+2. Set `SMS_DRY_RUN=false` in `.env`. Select only that student, choose **Transactional**, enter a short test message, preview the live queue, then press **Confirm and queue SMS**.
+3. Run the CLI worker once from PowerShell (adjust the path if your project is elsewhere):
+
+   ```powershell
+   C:\xampp\php\php.exe C:\xampp\htdocs\hostelfinder\cron\send_sms.php
+   ```
+
+4. Check **SMS & e-mail** in the admin page for the provider status and message ID. Set `SMS_DRY_RUN=true` again after the test. Do not automatically rerun a message marked **Unknown**; check Arkesel's history first.
+
+For normal delivery, schedule `cron/send_sms.php` with Windows Task Scheduler (for example, once per minute using the same PHP executable). The worker sends no more than the configured per-minute rate and leaves the rest queued.
+
+Run the mocked-provider checks with:
+
+```powershell
+C:\xampp\php\php.exe C:\xampp\htdocs\hostelfinder\tests\sms_test.php
+```
+
+`.env` is ignored by Git and Apache denies requests for `.env*` files via the root `.htaccess`. If you use Nginx or another server that ignores `.htaccess`, deny `.env*` at that server or keep `.env` outside the document root. Secure booking links expire after seven days, require the matching student account, and only act after the student presses a page button. The acknowledgement button does not change booking status; only an authorized cancellation button can cancel, and replying opens the existing in-app chat.
 
 ### How things work without JavaScript
 
@@ -121,24 +161,26 @@ hostelfinder/
 ├── bookings.php         Student's bookings
 ├── messages.php         Chat between students and owners
 ├── notifications.php    Bell notifications
+├── sms_action.php      Expiring, login-bound SMS actions
 ├── register.php, login.php, logout.php, review.php
 ├── owner/               Owner dashboard, hostel form, rooms, photos, bookings, analytics
-├── admin/               Overview, hostel verification, users, SMS & e-mail outbox
+├── admin/               Overview, hostel verification, users, SMS composer and outbox
 ├── includes/            config.php, db.php, functions.php, header.php, footer.php
 │   ├── lib/             Helper functions by topic (loaded by functions.php):
-│   │                    urls, output, auth, ghana, hostels, notifications, management
+│   │                    urls, output, auth, ghana, hostels, sms, notifications, bookings, management
 │   └── views/           Big page parts: hostel_reviews, resident_side, resident_form_view
 ├── assets/css/          One file per part of the site, loaded in this order:
 │                        base, layout, home, search, hostel, booking, messages,
 │                        dashboards, auth, responsive, management
 ├── assets/img/          Logo and placeholder pictures
 ├── uploads/             Owner photos (demo/ has the demo pictures)
-├── database/            schema.sql (tables), seed.sql (demo data)
-└── cron/                reminders.php
+├── database/            schema.sql, seed.sql, migrations/
+├── tests/               Mocked SMS provider checks
+└── cron/                reminders.php, send_sms.php
 ```
 
 ## 7. Database tables
 
-`campuses`, `users`, `hostels`, `hostel_amenities`, `hostel_images`, `room_types`, `bookings`, `payments`, `reviews`, `conversations`, `messages`, `notifications`, `notification_outbox`, `hostel_views`, and for management: `rooms`, `residents`, `rent_payments`, `maintenance_requests`, `expenses`, `announcements`. All tables are explained with comments in `database/schema.sql`.
+`campuses`, `users`, `hostels`, `hostel_amenities`, `hostel_images`, `room_types`, `bookings`, `payments`, `reviews`, `conversations`, `messages`, `notifications`, `notification_outbox`, `sms_action_tokens`, `hostel_views`, and for management: `rooms`, `residents`, `rent_payments`, `maintenance_requests`, `expenses`, `announcements`. All tables are explained with comments in `database/schema.sql`.
 
 Booking status flow: `awaiting_payment` → (student pays) → `pending` → (owner confirms) → `confirmed`. Any of these can become `cancelled`.

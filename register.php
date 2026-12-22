@@ -35,7 +35,8 @@ if (is_post()) {
         notify((int) $user['id'], 'Welcome to ' . APP_NAME . '! ' . ($role === 'owner'
             ? 'Add your hostel and our team will verify it before it goes live.'
             : 'Search verified hostels near your campus and reserve with Mobile Money.'),
-            $role === 'owner' ? 'owner/hostel_edit.php' : 'hostels.php');
+            $role === 'owner' ? 'owner/hostel_edit.php' : 'hostels.php',
+            ['app', 'sms'], 'registration', null, 'registration:' . $user['id']);
         flash('success', 'Your account is ready. Welcome, ' . explode(' ', $name)[0] . '!');
         redirect($role === 'owner' ? 'owner/index.php' : 'hostels.php' . ($campusId ? '?campus=' . $campusId : ''));
     }

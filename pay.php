@@ -85,7 +85,8 @@ if (is_post()) {
                 'owner/bookings.php', ['app', 'sms', 'email']);
             notify((int) $me['id'],
                 'Payment of ' . money($b['commitment_fee']) . " received for booking {$b['reference']}. Ref {$payRef}. Waiting for the owner to confirm.",
-                'bookings.php', ['app', 'sms', 'email']);
+                'bookings.php', ['app', 'sms', 'email'], 'payment_received', (int) $b['id'],
+                'payment-received:' . $payRef);
 
             flash('success', 'Payment successful (' . $payRef . '). The owner has been notified and will confirm your bed.');
             redirect('bookings.php');

@@ -6,21 +6,13 @@ $me = require_login('student');
 
 if (is_post()) {
     csrf_check();
-    $b = row("SELECT b.*, h.owner_id, h.name AS hostel_name FROM bookings b JOIN hostels h ON h.id = b.hostel_id
-        WHERE b.id = ? AND b.student_id = ?", [(int) input('booking_id'), $me['id']]);
-    $cancellable = $b && (in_array($b['status'], ['awaiting_payment', 'pending'], true)
-        || ($b['status'] === 'confirmed' && $b['move_in_date'] > date('Y-m-d')));
-    if ($cancellable && input('action') === 'cancel') {
-        db()->beginTransaction();
-        q("UPDATE bookings SET status = 'cancelled', cancelled_by = 'student' WHERE id = ?", [$b['id']]);
-        if ($b['status'] === 'confirmed') {
-            q('UPDATE room_types SET available_beds = available_beds + 1 WHERE id = ?', [$b['room_type_id']]);
+    if (input('action') === 'cancel') {
+        $reference = cancel_student_booking((int) input('booking_id'), $me);
+        if ($reference !== null) {
+            flash('info', 'Booking ' . $reference . ' was cancelled.');
+        } else {
+            flash('error', 'This booking can no longer be cancelled.');
         }
-        db()->commit();
-        if ($b['status'] !== 'awaiting_payment') {
-            notify((int) $b['owner_id'], "{$me['full_name']} cancelled booking {$b['reference']} at {$b['hostel_name']}.", 'owner/bookings.php', ['app', 'sms']);
-        }
-        flash('info', 'Booking ' . $b['reference'] . ' was cancelled.');
     }
     redirect('bookings.php');
 }

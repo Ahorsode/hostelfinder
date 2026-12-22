@@ -83,7 +83,10 @@ function status_badge(string $status, string $for = 'booking'): string
         'successful'       => 'Successful',
         'failed'           => 'Failed',
         'simulated'        => 'Simulated',
+        'queued'           => 'Queued',
+        'sending'          => 'Sending',
         'sent'             => 'Sent',
+        'unknown'          => 'Unknown outcome',
     ];
     if ($for === 'hostel') {
         $labels['pending'] = 'Awaiting verification';

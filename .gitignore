@@ -1,6 +1,9 @@
 # Photos uploaded by hostel owners while using the site (the demo photos in uploads/demo are kept)
 /uploads/hostels/
 
+# Local environment variables (keep the example file in Git)
+.env
+
 # Editor and system files
 .vscode/
 .idea/

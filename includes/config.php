@@ -6,12 +6,77 @@
  * The defaults work with a fresh XAMPP install (user "root", no password).
  */
 
+// Load local environment values for plain PHP installs that do not use a dotenv package.
+$envPath = dirname(__DIR__) . DIRECTORY_SEPARATOR . '.env';
+if (is_file($envPath)) {
+    if (!is_readable($envPath)) {
+        throw new RuntimeException('The project .env file is not readable.');
+    }
+    $envLines = file($envPath, FILE_IGNORE_NEW_LINES);
+    if ($envLines === false) {
+        throw new RuntimeException('The project .env file could not be read.');
+    }
+    foreach ($envLines as $line) {
+        $line = trim($line);
+        if ($line === '' || $line[0] === '#') {
+            continue;
+        }
+        $separator = strpos($line, '=');
+        if ($separator === false) {
+            throw new RuntimeException('The project .env file contains an invalid entry.');
+        }
+        $name = trim(substr($line, 0, $separator));
+        $value = trim(substr($line, $separator + 1));
+        if (!preg_match('/^[A-Z][A-Z0-9_]*$/', $name)) {
+            throw new RuntimeException('The project .env file contains an invalid variable name.');
+        }
+        if (strlen($value) >= 2 && (($value[0] === '"' && substr($value, -1) === '"')
+            || ($value[0] === "'" && substr($value, -1) === "'"))) {
+            $value = substr($value, 1, -1);
+        }
+        if (getenv($name) === false) {
+            putenv($name . '=' . $value);
+            $_ENV[$name] = $value;
+        }
+    }
+}
+
 // ---------- Database (MySQL / MariaDB) ----------
 define('DB_HOST', getenv('HF_DB_HOST') ?: '127.0.0.1');
 define('DB_PORT', (int) (getenv('HF_DB_PORT') ?: 3306));
 define('DB_NAME', getenv('HF_DB_NAME') ?: 'hostelfinder');
 define('DB_USER', getenv('HF_DB_USER') ?: 'root');
 define('DB_PASS', getenv('HF_DB_PASS') !== false ? getenv('HF_DB_PASS') : '');
+
+// ---------- SMS ----------
+define('SMS_API_KEY', getenv('SMS_API_KEY') !== false ? getenv('SMS_API_KEY') : '');
+define('SMS_SENDER_ID', getenv('SMS_SENDER_ID') !== false ? getenv('SMS_SENDER_ID') : 'VictorAPP');
+$smsDryRunValue = getenv('SMS_DRY_RUN');
+if ($smsDryRunValue === false) {
+    $smsDryRunValue = 'true';
+}
+$smsDryRunValue = strtolower(trim($smsDryRunValue));
+if (!in_array($smsDryRunValue, ['true', 'false'], true)) {
+    throw new RuntimeException('SMS_DRY_RUN must be true or false.');
+}
+define('SMS_DRY_RUN', $smsDryRunValue === 'true');
+$smsRateLimit = getenv('SMS_RATE_LIMIT_PER_MINUTE');
+if ($smsRateLimit === false) {
+    $smsRateLimit = '10';
+}
+if (!ctype_digit($smsRateLimit) || (int) $smsRateLimit < 1) {
+    throw new RuntimeException('SMS_RATE_LIMIT_PER_MINUTE must be a positive integer.');
+}
+define('SMS_RATE_LIMIT_PER_MINUTE', (int) $smsRateLimit);
+$smsCampaignRecipientLimit = getenv('SMS_CAMPAIGN_RECIPIENT_LIMIT');
+if ($smsCampaignRecipientLimit === false) {
+    $smsCampaignRecipientLimit = '100';
+}
+if (!ctype_digit($smsCampaignRecipientLimit) || (int) $smsCampaignRecipientLimit < 1) {
+    throw new RuntimeException('SMS_CAMPAIGN_RECIPIENT_LIMIT must be a positive integer.');
+}
+define('SMS_CAMPAIGN_RECIPIENT_LIMIT', (int) $smsCampaignRecipientLimit);
+define('APP_URL', getenv('APP_URL') !== false ? rtrim(getenv('APP_URL'), '/') : '');
 
 // ---------- Application ----------
 define('APP_NAME', 'HostelFinder GH');
@@ -27,8 +92,7 @@ define('MIN_COMMITMENT_FEE', 100);      // GH₵ - the fee is never lower than t
 define('PAYMENT_MODE', 'sandbox');      // 'sandbox' = no real money moves (see README)
 
 // ---------- Notifications ----------
-// false = SMS and e-mails are written to the admin "Outbox" page instead of being sent.
-// true  = e-mails go out with PHP mail(); add your SMS provider in send_sms() (includes/lib/notifications.php).
+// Controls PHP mail() only; SMS has its own dry-run setting above.
 define('NOTIFY_LIVE', false);
 define('MAIL_FROM', 'no-reply@hostelfinder.gh');
 

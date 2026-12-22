@@ -12,7 +12,15 @@
  * Notify a user. 'app' = bell icon on the site, 'sms' and 'email' go through send_sms()/send_email().
  * $link is a site page such as "bookings.php".
  */
-function notify(int $userId, string $message, string $link = '', array $channels = ['app']): void
+function notify(
+    int $userId,
+    string $message,
+    string $link = '',
+    array $channels = ['app'],
+    string $smsType = 'transactional',
+    ?int $bookingId = null,
+    ?string $idempotencyKey = null
+): void
 {
     q('INSERT INTO notifications (user_id, message, link) VALUES (?, ?, ?)', [$userId, $message, $link]);
 
@@ -24,7 +32,7 @@ function notify(int $userId, string $message, string $link = '', array $channels
         return;
     }
     if (in_array('sms', $channels, true)) {
-        send_sms($userId, $u['phone'], APP_NAME . ': ' . $message);
+        send_sms($userId, $u['phone'], APP_NAME . ': ' . $message, $smsType, $idempotencyKey, $bookingId);
     }
     if (in_array('email', $channels, true)) {
         $body = "Hello {$u['full_name']},\n\n{$message}\n\n";
@@ -44,19 +52,25 @@ function notify_admins(string $message, string $link = ''): void
     }
 }
 
-/**
- * Send an SMS. While NOTIFY_LIVE is false the message is only saved to the outbox.
- * To go live, call your Ghana SMS provider's HTTP API here (e.g. Hubtel, Arkesel or mNotify)
- * with their API key, then set $status to 'sent' or 'failed' from the response.
- */
-function send_sms(?int $userId, string $phone, string $message): void
+/** Queue an SMS in the shared outbox; the CLI worker handles live provider delivery. */
+function send_sms(
+    ?int $userId,
+    string $phone,
+    string $message,
+    string $messageType = 'transactional',
+    ?string $idempotencyKey = null,
+    ?int $bookingId = null
+): void
 {
-    $status = 'simulated';
-    if (NOTIFY_LIVE) {
-        $status = 'failed';   // no provider configured yet
+    try {
+        sms_enqueue($userId, $phone, $message, $messageType, $idempotencyKey, $bookingId);
+    } catch (PDOException $e) {
+        error_log('SMS could not be queued because of a database error.');
+    } catch (RuntimeException $e) {
+        error_log('SMS could not be queued because its configuration or action link is invalid.');
+    } catch (InvalidArgumentException $e) {
+        error_log('SMS could not be queued because its message or type is invalid.');
     }
-    q('INSERT INTO notification_outbox (user_id, channel, recipient, subject, message, status) VALUES (?, ?, ?, ?, ?, ?)',
-        [$userId, 'sms', $phone, null, $message, $status]);
 }
 
 function send_email(int $userId, string $to, string $subject, string $body): void
@@ -80,7 +94,8 @@ function send_move_in_reminders(): int
     foreach ($due as $b) {
         notify((int) $b['student_id'],
             "Reminder: you move into {$b['hostel_name']} on " . fmt_date($b['move_in_date'], 'D j M') . " (booking {$b['reference']}). Owner: {$b['contact_phone']}.",
-            'bookings.php', ['app', 'sms', 'email']);
+            'bookings.php', ['app', 'sms', 'email'], 'booking_status', (int) $b['id'],
+            'move-in-reminder:' . $b['id']);
         q('UPDATE bookings SET reminder_sent = 1 WHERE id = ?', [$b['id']]);
     }
     return count($due);

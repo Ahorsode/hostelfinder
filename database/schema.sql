@@ -9,7 +9,7 @@ CREATE DATABASE IF NOT EXISTS hostelfinder CHARACTER SET utf8mb4;
 USE hostelfinder;
 
 -- Remove old tables (children first, so the links between tables don't block it)
-DROP TABLE IF EXISTS announcements, expenses, maintenance_requests, rent_payments, residents, rooms,
+DROP TABLE IF EXISTS sms_action_tokens, announcements, expenses, maintenance_requests, rent_payments, residents, rooms,
                      hostel_views, notification_outbox, notifications, messages, conversations,
                      reviews, payments, bookings, room_types, hostel_images, hostel_amenities,
                      hostels, users, campuses;
@@ -33,6 +33,7 @@ CREATE TABLE users (
     password_hash  VARCHAR(255) NOT NULL,
     role           ENUM('student','owner','admin') NOT NULL DEFAULT 'student',
     campus_id      INT NULL,
+    sms_promotional_opt_out BOOLEAN NOT NULL DEFAULT 0,
     is_active      BOOLEAN NOT NULL DEFAULT 1,
     created_at     DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (campus_id) REFERENCES campuses(id) ON DELETE SET NULL
@@ -178,15 +179,43 @@ CREATE TABLE notifications (
 
 -- Every SMS and e-mail the site sends (shown on the admin "SMS & e-mail" page)
 CREATE TABLE notification_outbox (
-    id          INT AUTO_INCREMENT PRIMARY KEY,
-    user_id     INT NULL,
-    channel     ENUM('sms','email') NOT NULL,
-    recipient   VARCHAR(150) NOT NULL,
-    subject     VARCHAR(255) NULL,
-    message     TEXT NOT NULL,
-    status      ENUM('simulated','sent','failed') NOT NULL DEFAULT 'simulated',
-    created_at  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    id                  INT AUTO_INCREMENT PRIMARY KEY,
+    user_id             INT NULL,
+    channel             ENUM('sms','email') NOT NULL,
+    recipient           VARCHAR(150) NOT NULL,
+    subject             VARCHAR(255) NULL,
+    message             TEXT NOT NULL,
+    status              ENUM('simulated','queued','sending','sent','failed','unknown') NOT NULL DEFAULT 'simulated',
+    message_type        VARCHAR(32) NULL,
+    provider_message_id VARCHAR(100) NULL,
+    segment_count       SMALLINT UNSIGNED NOT NULL DEFAULT 1,
+    attempt_count       SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+    idempotency_key     VARCHAR(100) NULL,
+    next_attempt_at     DATETIME NULL,
+    locked_at           DATETIME NULL,
+    last_attempt_at     DATETIME NULL,
+    sent_at             DATETIME NULL,
+    last_error          VARCHAR(500) NULL,
+    created_at          DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY uq_notification_outbox_idempotency (idempotency_key),
+    INDEX ix_notification_outbox_queue (channel, status, next_attempt_at, created_at),
+    INDEX ix_notification_outbox_rate (channel, last_attempt_at),
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+);
+
+-- Short-lived, single-use tokens for website actions linked from SMS messages.
+CREATE TABLE sms_action_tokens (
+    id          INT AUTO_INCREMENT PRIMARY KEY,
+    token_hash  CHAR(64) NOT NULL UNIQUE,
+    user_id     INT NOT NULL,
+    booking_id  INT NULL,
+    action      ENUM('booking_actions','promotional_opt_out','open_site') NOT NULL,
+    expires_at  DATETIME NOT NULL,
+    used_at     DATETIME NULL,
+    created_at  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    INDEX ix_sms_action_tokens_owner (user_id, booking_id, action),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (booking_id) REFERENCES bookings(id) ON DELETE CASCADE
 );
 
 -- Page views per hostel per day (owner analytics)

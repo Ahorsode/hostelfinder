@@ -24,7 +24,8 @@ if (is_post()) {
             db()->commit();
             notify((int) $b['student_id'],
                 "Your booking {$b['reference']} at {$b['hostel_name']} ({$b['room_name']}) is confirmed. Move-in: " . fmt_date($b['move_in_date']) . '.',
-                'bookings.php', ['app', 'sms', 'email']);
+                'bookings.php', ['app', 'sms', 'email'], 'booking_status', (int) $b['id'],
+                'booking-status:' . $b['id'] . ':confirmed');
             flash('success', 'Booking ' . $b['reference'] . ' confirmed. The student has been notified by SMS and e-mail.');
         }
     } elseif ($action === 'cancel' && ($b['status'] === 'pending' || ($b['status'] === 'confirmed' && $b['move_in_date'] >= date('Y-m-d')))) {
@@ -36,7 +37,8 @@ if (is_post()) {
         db()->commit();
         notify((int) $b['student_id'],
             "Booking {$b['reference']} at {$b['hostel_name']} was declined by the owner. Your commitment fee of " . money($b['commitment_fee']) . ' will be refunded.',
-            'bookings.php', ['app', 'sms', 'email']);
+            'bookings.php', ['app', 'sms', 'email'], 'booking_status', (int) $b['id'],
+            'booking-status:' . $b['id'] . ':cancelled');
         flash('info', 'Booking ' . $b['reference'] . ' cancelled. Remember to refund the commitment fee.');
     }
     redirect('owner/bookings.php' . (input('status') !== '' ? '?status=' . urlencode(input('status')) : ''));

@@ -51,6 +51,7 @@ $msg_count = ($me && $me['role'] !== 'admin') ? unread_messages((int) $me['id'])
                 <?= nav_link('admin/index.php', 'Overview', 'admin', $nav) ?>
                 <?= nav_link('admin/hostels.php', 'Verify hostels', 'admin-hostels', $nav) ?>
                 <?= nav_link('admin/users.php', 'Users', 'admin-users', $nav) ?>
+                <?= nav_link('admin/sms.php', 'Compose SMS', 'admin-sms', $nav) ?>
                 <?= nav_link('admin/outbox.php', 'SMS & e-mail', 'admin-outbox', $nav) ?>
             <?php endif; ?>
 
