@@ -5,7 +5,7 @@
 .chat-list { overflow-y: auto; }
 .chat-item { display: flex; gap: 10px; align-items: center; padding: 14px 16px; text-decoration: none; color: var(--ink); border-bottom: 1px solid var(--line-2); }
 .chat-item:hover { background: var(--bg); color: var(--ink); }
-.chat-item.is-active { background: var(--green-50); box-shadow: inset 3px 0 0 var(--green-600); }
+.chat-item.is-active { background: var(--green-50); }
 .chat-item__text { flex: 1; min-width: 0; display: grid; }
 .chat-item__text small { color: var(--green-700); font-size: .8rem; }
 .chat-item__text .small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

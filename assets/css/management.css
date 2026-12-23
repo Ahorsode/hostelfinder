@@ -59,22 +59,19 @@
 .room-tile__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
 .room-tile__head b { font-size: 1.05rem; }
 .beds { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
-.bed { font-size: .85rem; padding: 5px 8px; border-radius: 6px; border-left: 4px solid; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bed { font-size: .85rem; padding: 5px 8px; border-radius: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bed a { text-decoration: none; }
-.bed--taken { background: var(--bg); border-color: var(--ink-3); }
+.bed--taken { background: var(--bg); }
 .bed--taken a { color: var(--ink); }
-.bed--free { background: var(--green-50); border-color: var(--green-600); }
+.bed--free { background: var(--green-50); }
 .bed--free a { color: var(--green-700); }
-.bed--over { background: var(--red-100); border-color: var(--red-600); }
+.bed--over { background: var(--red-100); }
 .dot-owed { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--red-600); vertical-align: 1px; }
 .room-tile__del { margin-top: 8px; }
 
 /* Repair tickets */
 .ticket-list { display: grid; gap: 12px; }
-.ticket { display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 16px 18px; border-left: 5px solid var(--line); }
-.ticket--urgent { border-left-color: var(--red-600); }
-.ticket--high { border-left-color: var(--gold-500); }
-.ticket--medium { border-left-color: var(--blue-600); }
+.ticket { display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 16px 18px; }
 .ticket__top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 6px; }
 .ticket h3 { margin-bottom: 4px; }
 .ticket p { margin-bottom: 4px; }

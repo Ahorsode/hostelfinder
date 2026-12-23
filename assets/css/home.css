@@ -22,5 +22,5 @@
 .campus-tile b { font-size: 1.1rem; color: var(--green-700); }
 .campus-tile span { font-size: .88rem; color: var(--ink-2); }
 .campus-tile small { color: var(--ink-3); margin-top: 6px; }
-.owner-cta { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 28px 32px; border-left: 6px solid var(--gold-500); }
+.owner-cta { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 28px 32px; }
 .owner-cta p { margin: 0; color: var(--ink-2); max-width: 620px; }
