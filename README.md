@@ -14,6 +14,7 @@ A web application that connects students directly to verified hostel owners, so 
 4. Open <http://localhost/phpmyadmin> and import the two SQL files, **in this order** (click **Import**, choose the file, press **Import** / Go):
    1. `database/schema.sql`: creates the `hostelfinder` database and all tables (empty).
    2. `database/seed.sql`: fills the tables with the demo data.
+   3. `database/vvu_hostels.sql` (optional, run once): adds the Valley View University halls and their owner account.
 5. Open <http://localhost/hostelfinder>.
 
 If your MySQL has a password or a different port, change it in `includes/config.php`.
@@ -28,6 +29,7 @@ Every demo account uses the password **`Demo@1234`**.
 | Admin         | `admin@hostelfinder.test`    | Verifying hostels, users, SMS/e-mail outbox        |
 | Hostel owner  | `owner@hostelfinder.test`    | Dashboard, bookings to confirm, analytics, chat    |
 | Hostel owner  | `owner2@hostelfinder.test`   | Second owner (Palm Grove, Adom Heights, Kente House)|
+| Hostel owner  | `owner3@hostelfinder.test`   | Valley View University halls (needs `database/vvu_hostels.sql`) |
 | Student       | `student@hostelfinder.test`  | Bookings, chat, writing reviews                     |
 | Student       | `student2@hostelfinder.test` | Has a booking waiting for the owner                 |
 

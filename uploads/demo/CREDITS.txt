@@ -127,3 +127,18 @@ h8-2.jpg   (500 px wide: the bigger size could not be downloaded)
   Author:  Miyuki Meinaka
   Licence: Public domain
 
+vvu-1.jpg
+  Source:  https://commons.wikimedia.org/wiki/File:Valley_View_University_(IMG_6807).jpg
+  Author:  Efo Komla
+  Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+
+vvu-2.jpg
+  Source:  https://commons.wikimedia.org/wiki/File:Valley_View_University_(IMG_6808).jpg
+  Author:  Efo Komla
+  Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+
+(vvu-1 and vvu-2 are real photos of the Valley View University entrance, resized.
+They do not show the halls of residence.)
+
+Positions of the VVU campus and halls: (c) OpenStreetMap contributors, ODbL
+(https://www.openstreetmap.org/copyright)
