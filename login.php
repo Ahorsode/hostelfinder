@@ -45,7 +45,8 @@ require __DIR__ . '/includes/header.php';
             </div>
             <div class="field">
                 <label for="password">Password</label>
-                <input id="password" type="password" name="password" autocomplete="current-password" required>
+                <input id="password" type="text" class="secret" name="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+                <label class="check show-secret-row"><input type="checkbox" class="show-secret"> Show password</label>
             </div>
             <button class="btn btn--block" type="submit">Log in</button>
         </form>

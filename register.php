@@ -96,15 +96,16 @@ require __DIR__ . '/includes/header.php';
             <div class="field-row">
                 <div class="field">
                     <label for="password">Password</label>
-                    <input id="password" type="password" name="password" autocomplete="new-password" minlength="6" required>
+                    <input id="password" type="text" class="secret" name="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" minlength="6" required>
                     <?php if (isset($errors['password'])): ?><p class="error"><?= e($errors['password']) ?></p><?php else: ?><p class="hint">At least 6 characters (any letters, numbers or symbols).</p><?php endif; ?>
                 </div>
                 <div class="field">
                     <label for="password_confirm">Confirm password</label>
-                    <input id="password_confirm" type="password" name="password_confirm" autocomplete="new-password" required>
+                    <input id="password_confirm" type="text" class="secret" name="password_confirm" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" required>
                     <?php if (isset($errors['password_confirm'])): ?><p class="error"><?= e($errors['password_confirm']) ?></p><?php endif; ?>
                 </div>
             </div>
+            <label class="check show-secret-row"><input type="checkbox" class="show-secret"> Show passwords</label>
             <button class="btn btn--block" type="submit">Create account</button>
         </form>
         <p class="auth-switch">Already have an account? <a href="<?= e(url('login.php')) ?>">Log in</a></p>

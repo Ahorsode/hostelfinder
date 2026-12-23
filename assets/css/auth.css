@@ -11,3 +11,9 @@
 .role-option small { color: var(--ink-3); }
 .role-option:hover span { border-color: var(--green-600); }
 .role-option.is-active span { border-color: var(--green-600); background: var(--green-50); box-shadow: 0 0 0 1px var(--green-600); }
+
+/* Show password without JavaScript: password boxes are text boxes drawn as dots, and the checkbox turns the dots off */
+.secret { -webkit-text-security: disc; }
+form:has(.show-secret:checked) .secret { -webkit-text-security: none; }
+.field .show-secret-row { display: flex; margin: 8px 0 0; font-size: .92rem; font-weight: 400; }
+.show-secret-row { margin: -4px 0 16px; }

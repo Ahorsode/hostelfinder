@@ -133,6 +133,7 @@ C:\xampp\php\php.exe C:\xampp\htdocs\hostelfinder\tests\sms_test.php
 ### How things work without JavaScript
 
 - **Mobile menu:** a hidden checkbox and CSS open and close it (`.nav-open` in `layout.css`).
+- **Show password:** the password boxes are text boxes drawn as dots with CSS (`.secret` in `auth.css`); a checkbox turns the dots off.
 - **Photo gallery:** each thumbnail is a link (`hostel.php?id=1&photo=2`) that shows that photo big.
 - **"Are you sure?":** delete and cancel forms carry a hidden `confirm_question` field. `csrf_check()` in `includes/lib/auth.php` then shows a confirmation page first.
 - **Payment method and sign-up role:** choosing one reloads the page (`pay.php?method=card`, `register.php?role=owner`) with the right fields.
