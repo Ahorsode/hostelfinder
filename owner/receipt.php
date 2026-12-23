@@ -17,6 +17,28 @@ if (!$allowed) {
 $paidUpTo = (int) val('SELECT COALESCE(SUM(amount), 0) FROM rent_payments WHERE resident_id = ? AND (paid_on < ? OR (paid_on = ? AND id <= ?))',
     [$p['resident_id'], $p['paid_on'], $p['paid_on'], $p['id']]);
 $balance = (int) $p['rent_amount'] - $paidUpTo;
+
+if (input('download') === '1') {
+    download_receipt([
+        'title'   => 'Rent receipt',
+        'number'  => $p['receipt_no'],
+        'date'    => fmt_date($p['paid_on']),
+        'from'    => $p['hostel_name'],
+        'address' => $p['address'] . ', ' . $p['area'] . ' - GPS ' . $p['digital_address'] . ' - ' . $p['contact_phone'],
+        'amount'  => money($p['amount']),
+        'payer'   => $p['full_name'],
+        'rows'    => array_filter([
+            'Payment for'                => 'Hostel rent, ' . $p['academic_year'],
+            'Room'                       => ($p['room_number'] ? $p['room_number'] . ' - ' : '') . $p['room_type_name'],
+            'Paid with'                  => (RENT_METHODS[$p['method']] ?? $p['method']) . ($p['reference'] ? ' (' . $p['reference'] . ')' : ''),
+            'Note'                       => (string) $p['note'],
+            'Rent for the year'          => money($p['rent_amount']),
+            'Total paid so far'          => money($paidUpTo),
+            'Balance after this payment' => $balance > 0 ? money($balance) : 'Fully paid',
+        ], fn($v) => $v !== ''),
+        'note'    => 'Issued through ' . APP_NAME . ' on ' . date('j M Y, H:i') . '. Keep this receipt as proof of payment.',
+    ]);
+}
 ?><!doctype html>
 <html lang="en">
 <head>
@@ -53,6 +75,7 @@ $balance = (int) $p['rent_amount'] - $paidUpTo;
 
     <footer class="receipt__foot">
         <p class="muted small">Issued through <?= e(APP_NAME) ?> on <?= e(date('j M Y, H:i')) ?>. Keep this receipt as proof of payment.</p>
+        <a class="btn btn--sm no-print" href="<?= e(url('owner/receipt.php?id=' . $p['id'] . '&download=1')) ?>">Download PDF</a>
         <button class="btn btn--ghost btn--sm no-print" type="button" onclick="window.print()">Print receipt</button>
     </footer>
 </main>

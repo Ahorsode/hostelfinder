@@ -32,3 +32,4 @@ require_once __DIR__ . '/lib/hostels.php';
 require_once __DIR__ . '/lib/bookings.php';
 require_once __DIR__ . '/lib/notifications.php';
 require_once __DIR__ . '/lib/management.php';
+require_once __DIR__ . '/lib/pdf.php';

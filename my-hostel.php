@@ -76,7 +76,8 @@ require __DIR__ . '/includes/header.php';
                 <ul class="simple-list">
                     <?php foreach ($payments as $p): ?>
                         <li><b><?= money($p['amount']) ?></b><span class="muted small"><?= e(fmt_date($p['paid_on'])) ?> · <?= e(RENT_METHODS[$p['method']] ?? $p['method']) ?></span>
-                            <a class="small" href="<?= e(url('owner/receipt.php?id=' . $p['id'])) ?>" target="_blank" rel="noopener"><?= e($p['receipt_no']) ?></a></li>
+                            <a class="small" href="<?= e(url('owner/receipt.php?id=' . $p['id'])) ?>" target="_blank" rel="noopener"><?= e($p['receipt_no']) ?></a>
+                            <a class="small" href="<?= e(url('owner/receipt.php?id=' . $p['id'] . '&download=1')) ?>" aria-label="Download receipt <?= e($p['receipt_no']) ?>">Download</a></li>
                     <?php endforeach; ?>
                 </ul>
             <?php endif; ?>

@@ -67,6 +67,9 @@ require __DIR__ . '/includes/header.php';
                         <?php if ($b['status'] === 'confirmed' && $b['move_in_date'] <= date('Y-m-d')): ?>
                             <a class="btn btn--sm" href="<?= e(url('hostel.php?id=' . $b['hostel_id'] . '#reviews')) ?>"><?= icon('star') ?><?= $b['reviewed'] ? 'Edit review' : 'Write a review' ?></a>
                         <?php endif; ?>
+                        <?php if ($b['pay_ref']): ?>
+                            <a class="btn btn--ghost btn--sm" href="<?= e(url('booking_receipt.php?ref=' . urlencode($b['reference']))) ?>">Download receipt</a>
+                        <?php endif; ?>
                         <?php if ($b['status'] !== 'cancelled'): ?>
                             <form method="post" action="<?= e(url('messages.php')) ?>" class="inline">
                                 <?= csrf_field() ?>
