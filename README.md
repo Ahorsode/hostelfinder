@@ -86,7 +86,7 @@ Two things need paid accounts with outside companies, so in this student version
   - Test card: `4242 4242 4242 4242`, any future expiry, any 3-digit CVV.
   - Only the last 4 card digits are saved. The CVV is never saved.
   - To go live you would send the student to a Ghana payment gateway such as Paystack or Hubtel (both support MoMo and cards). The comments at the top of `pay.php` explain where.
-- **SMS and e-mail:** SMS is safe by default (`SMS_DRY_RUN=true`), which records simulated messages in the admin outbox without calling a provider. Live SMS is queued and sent by a CLI worker. E-mail delivery is still controlled by `NOTIFY_LIVE` and PHP `mail()`. In-app notifications (the bell) are real.
+- **SMS and e-mail:** SMS is safe by default (`SMS_DRY_RUN=true`), which records simulated messages in the admin outbox without calling a provider. Live SMS is queued and sent as soon as the page finishes; the CLI worker sends anything left over. The made-up demo numbers are never texted. E-mail delivery is still controlled by `NOTIFY_LIVE` and PHP `mail()`. In-app notifications (the bell) are real.
 
 **Move-in reminders:** students moving in within 3 days get a reminder. An admin can press *Send move-in reminders now*, or you can run `php cron/reminders.php` once a day with Windows Task Scheduler.
 
@@ -96,7 +96,7 @@ Campus coordinates in the demo data are approximate.
 
 The SMS adapter uses Arkesel's [official API v2 documentation](https://developers.arkesel.com) and [SMS API overview](https://arkesel.com/developer-api/sms-api/). The API key is sent only in the `api-key` HTTP header. Ghana numbers accepted by the existing validator are sent as digits only, for example `024 123 4567` becomes `233241234567` (no leading `+`).
 
-Automatic SMS is wired for registration, successful payment and booking status updates. A booking created before payment does not currently trigger its own SMS; that pre-payment event is intentionally skipped.
+Automatic SMS is wired for registration, successful payment and booking status updates. The payment SMS goes to the Mobile Money number used to pay (card payments use the student's own number). A booking created before payment does not currently trigger its own SMS; that pre-payment event is intentionally skipped.
 
 1. Back up the database and import `database/migrations/20261222_sms_notifications.sql` once into the existing `hostelfinder` database. The migration adds queue, retry, idempotency, opt-out and secure-action-token fields. It is not run automatically.
 2. From the project root, run `Copy-Item .env.example .env` in PowerShell and edit `.env`. Add your own Arkesel API key there; never put it in PHP, HTML, source control or logs. The plain-PHP loader in `includes/config.php` reads the project-root `.env` on each request, while already-defined operating-system environment variables take precedence.
@@ -122,7 +122,7 @@ After the migration and Arkesel setup:
 
 4. Check **SMS & e-mail** in the admin page for the provider status and message ID. Set `SMS_DRY_RUN=true` again after the test. Do not automatically rerun a message marked **Unknown**; check Arkesel's history first.
 
-For normal delivery, schedule `cron/send_sms.php` with Windows Task Scheduler (for example, once per minute using the same PHP executable). The worker sends no more than the configured per-minute rate and leaves the rest queued.
+Messages are normally sent straight away. To also retry messages left over by the rate limit or an error, schedule `cron/send_sms.php` with Windows Task Scheduler (for example, once per minute using the same PHP executable). The worker sends no more than the configured per-minute rate and leaves the rest queued.
 
 Run the mocked-provider checks with:
 

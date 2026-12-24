@@ -107,7 +107,6 @@ final class ArkeselSmsProvider implements SmsProvider
         ]);
         $body = curl_exec($curl);
         $httpCode = (int) curl_getinfo($curl, CURLINFO_HTTP_CODE);
-        curl_close($curl);
         if ($body === false) {
             return ['http_code' => 0, 'body' => ''];
         }
@@ -120,6 +119,36 @@ function sms_provider_phone(string $phone): ?string
 {
     $normalized = normalize_phone($phone);
     return $normalized === null ? null : '233' . substr($normalized, 1);
+}
+
+/** The made-up numbers in database/seed.sql and vvu_hostels.sql (such as 0240000002) may belong to real people, so they never get a real SMS. */
+function sms_is_demo_number(string $phone): bool
+{
+    return (bool) preg_match('/^(0\d{2}000000\d|0\d{2}111000\d|024411000\d|024400010\d)$/', normalize_phone($phone) ?? '');
+}
+
+/** Send queued messages once the page has been delivered, so nobody waits for the SMS company. */
+function sms_send_after_page(): void
+{
+    static $planned = false;
+    if ($planned || SMS_DRY_RUN || PHP_SAPI === 'cli') {
+        return;
+    }
+    $planned = true;
+    register_shutdown_function(function (): void {
+        ignore_user_abort(true);
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            session_write_close();
+        }
+        while (ob_get_level() > 0 && @ob_end_flush()) {
+        }
+        flush();
+        try {
+            sms_process_queue(null, 10);
+        } catch (Throwable $e) {
+            error_log('Queued SMS could not be sent; it stays in the outbox.');
+        }
+    });
 }
 
 /** Estimate SMS segments using standard GSM-7 or UCS-2 concatenation sizes. */
@@ -211,7 +240,7 @@ function sms_message_with_action(string $message, string $messageType, string $a
 }
 
 /**
- * Save an SMS to the existing outbox. Live messages stay queued until the CLI worker sends them.
+ * Save an SMS to the existing outbox. Live messages are sent when the page has finished; the CLI worker sends any left over.
  * Action tokens are stored as hashes and are only created for a live queued message.
  */
 function sms_enqueue(
@@ -238,7 +267,7 @@ function sms_enqueue(
     }
 
     $providerPhone = sms_provider_phone($phone);
-    $status = SMS_DRY_RUN ? 'simulated' : 'queued';
+    $status = SMS_DRY_RUN || sms_is_demo_number($phone) ? 'simulated' : 'queued';
     $lastError = $providerPhone === null ? 'Invalid Ghana phone number.' : null;
     if ($providerPhone === null) {
         $status = 'failed';
@@ -280,6 +309,9 @@ function sms_enqueue(
             [$userId, 'sms', $recipient, $storedMessage, $status, $messageType, $segmentCount, $idempotencyKey, $status, $lastError]);
         $id = (int) $pdo->lastInsertId();
         $pdo->commit();
+        if ($status === 'queued') {
+            sms_send_after_page();
+        }
         return $id;
     } catch (PDOException $e) {
         if ($pdo->inTransaction()) {

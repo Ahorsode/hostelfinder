@@ -15,6 +15,10 @@ expect_same('233241234567', sms_provider_phone('024 123 4567'), 'Local Ghana pho
 expect_same('233241234567', sms_provider_phone('+233 24 123 4567'), 'International Ghana phone conversion');
 expect_same(null, sms_provider_phone('12345'), 'Invalid Ghana phone rejection');
 
+expect_same(true, sms_is_demo_number('0240000002'), 'Demo account numbers are never texted');
+expect_same(true, sms_is_demo_number('+233 54 000 0004'), 'Demo numbers in international format');
+expect_same(false, sms_is_demo_number('024 123 4567'), 'Normal numbers are texted');
+
 expect_same(1, sms_segment_count(str_repeat('a', 160)), 'GSM single-segment boundary');
 expect_same(2, sms_segment_count(str_repeat('a', 161)), 'GSM concatenated boundary');
 expect_same(1, sms_segment_count(str_repeat('^', 80)), 'GSM extension-character accounting');

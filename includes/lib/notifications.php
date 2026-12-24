@@ -52,7 +52,7 @@ function notify_admins(string $message, string $link = ''): void
     }
 }
 
-/** Queue an SMS in the shared outbox; the CLI worker handles live provider delivery. */
+/** Queue an SMS in the shared outbox. It is sent right after the page finishes (see sms_send_after_page()). */
 function send_sms(
     ?int $userId,
     string $phone,
@@ -62,6 +62,7 @@ function send_sms(
     ?int $bookingId = null
 ): void
 {
+    $message = str_replace('GH₵', 'GHS', $message);   // the cedi sign would double the SMS cost
     try {
         sms_enqueue($userId, $phone, $message, $messageType, $idempotencyKey, $bookingId);
     } catch (PDOException $e) {

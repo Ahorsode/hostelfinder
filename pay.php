@@ -35,6 +35,7 @@ if (!isset(PAYMENT_METHODS[$method])) {
 if (is_post()) {
     csrf_check();
     $account = '';
+    $payerPhone = null;
     $declined = false;
 
     if ($method === 'card') {
@@ -58,6 +59,7 @@ if (is_post()) {
             $errors['momo_number'] = 'Enter a valid Ghana mobile number, e.g. 024 123 4567.';
         } else {
             $account = mask_phone($phone);
+            $payerPhone = $phone;
             $declined = substr($phone, -4) === '0000';
         }
     }
@@ -85,8 +87,13 @@ if (is_post()) {
                 'owner/bookings.php', ['app', 'sms', 'email']);
             notify((int) $me['id'],
                 'Payment of ' . money($b['commitment_fee']) . " received for booking {$b['reference']}. Ref {$payRef}. Waiting for the owner to confirm.",
-                'bookings.php', ['app', 'sms', 'email'], 'payment_received', (int) $b['id'],
-                'payment-received:' . $payRef);
+                'bookings.php', ['app', 'email']);
+            // The SMS goes to the number that paid. It has no account link, because someone else may be paying.
+            // Card payments have no phone number, so they use the student's own number.
+            send_sms(null, $payerPhone ?? $me['phone'],
+                APP_NAME . ': Payment of ' . money($b['commitment_fee']) . " received for booking {$b['reference']}. Ref {$payRef}."
+                    . (PAYMENT_MODE === 'sandbox' ? ' Demo only: no real money was charged.' : ''),
+                'payment_received', 'payment-received:' . $payRef);
 
             flash('success', 'Payment successful (' . $payRef . '). The owner has been notified and will confirm your bed.');
             redirect('bookings.php');
