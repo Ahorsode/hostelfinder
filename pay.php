@@ -75,27 +75,40 @@ if (is_post()) {
                 [$b['id'], $method, $account, $b['commitment_fee'], $payRef, 'failed']);
             $errors['general'] = 'The payment was declined (insufficient balance or wrong PIN). You can try again.';
         } else {
+            // The payment confirms the booking and takes one bed. If the last bed was just taken, the owner decides.
             db()->beginTransaction();
+            $claimed = q("UPDATE bookings SET status = 'pending' WHERE id = ? AND status = 'awaiting_payment'", [$b['id']])->rowCount();
+            if (!$claimed) {
+                db()->rollBack();
+                flash('info', 'Booking ' . $b['reference'] . ' is already paid.');
+                redirect('bookings.php');
+            }
             q('INSERT INTO payments (booking_id, method, payer_account, amount, reference, status) VALUES (?, ?, ?, ?, ?, ?)',
                 [$b['id'], $method, $account, $b['commitment_fee'], $payRef, 'successful']);
-            q("UPDATE bookings SET status = 'pending' WHERE id = ? AND status = 'awaiting_payment'", [$b['id']]);
+            $confirmed = q('UPDATE room_types SET available_beds = available_beds - 1 WHERE id = ? AND available_beds > 0', [$b['room_type_id']])->rowCount() > 0;
+            if ($confirmed) {
+                q("UPDATE bookings SET status = 'confirmed' WHERE id = ?", [$b['id']]);
+            }
             db()->commit();
+            $bookingText = $confirmed
+                ? "Booking {$b['reference']} is confirmed, move-in " . fmt_date($b['move_in_date']) . '.'
+                : "Booking {$b['reference']} is waiting for the owner to confirm.";
 
             // Feature 13: notifications
             notify((int) $b['owner_id'],
-                "New booking {$b['reference']} at {$b['hostel_name']} ({$b['room_name']}). Commitment fee " . money($b['commitment_fee']) . ' paid.',
+                'New ' . ($confirmed ? 'confirmed booking' : 'booking to confirm:') . " {$b['reference']} at {$b['hostel_name']} ({$b['room_name']}). Commitment fee " . money($b['commitment_fee']) . ' paid.',
                 'owner/bookings.php', ['app', 'sms', 'email']);
             notify((int) $me['id'],
-                'Payment of ' . money($b['commitment_fee']) . " received for booking {$b['reference']}. Ref {$payRef}. Waiting for the owner to confirm.",
+                'Payment confirmed: ' . money($b['commitment_fee']) . " for {$b['hostel_name']}. Ref {$payRef}. {$bookingText}",
                 'bookings.php', ['app', 'email']);
             // The SMS goes to the number that paid. It has no account link, because someone else may be paying.
             // Card payments have no phone number, so they use the student's own number.
             send_sms(null, $payerPhone ?? $me['phone'],
-                APP_NAME . ': Payment of ' . money($b['commitment_fee']) . " received for booking {$b['reference']}. Ref {$payRef}."
-                    . (PAYMENT_MODE === 'sandbox' ? ' Demo only: no real money was charged.' : ''),
+                APP_NAME . ': Payment confirmed. ' . money($b['commitment_fee']) . ", ref {$payRef}. {$bookingText}"
+                    . (PAYMENT_MODE === 'sandbox' ? ' Demo: no real money charged.' : ''),
                 'payment_received', 'payment-received:' . $payRef);
 
-            flash('success', 'Payment successful (' . $payRef . '). The owner has been notified and will confirm your bed.');
+            flash('success', 'Payment confirmed (' . $payRef . '). ' . $bookingText);
             redirect('bookings.php');
         }
     }
@@ -125,7 +138,7 @@ $nav = 'bookings';
 require __DIR__ . '/includes/header.php';
 ?>
 <section class="container narrow">
-    <ol class="progress-steps"><li class="is-done">1. Booking details</li><li class="is-active">2. Pay commitment fee</li><li>3. Owner confirms</li></ol>
+    <ol class="progress-steps"><li class="is-done">1. Booking details</li><li class="is-active">2. Pay commitment fee</li><li>3. Booking confirmed</li></ol>
     <div class="checkout">
         <form method="post" class="card checkout__form" novalidate>
             <?= csrf_field() ?>

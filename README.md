@@ -51,7 +51,7 @@ Delete or change these accounts before putting the site online.
 | 9  | Owner dashboard             | Add/edit hostels, rooms & prices, free beds, upload photos                                                       | `owner/index.php`, `owner/hostel_edit.php`, `owner/rooms.php`, `owner/photos.php` |
 | 10 | Payment integration         | MTN MoMo, Telecel Cash (Vodafone Cash), AirtelTigo Money and card; payment records with references            | `pay.php` |
 | 11 | Admin verification          | New or changed hostels stay hidden until an admin checks them (checklist, duplicate-address check) and approves | `admin/hostels.php` |
-| 12 | Booking management          | Owner confirms or declines; confirming takes a bed out of availability automatically                            | `owner/bookings.php` |
+| 12 | Booking management          | Paying confirms the booking and takes a bed out of availability automatically; owners can cancel                            | `owner/bookings.php` |
 | 13 | Notifications               | Bell icon + queued SMS + e-mail for registration, payments, booking updates and move-in reminders              | `includes/lib/notifications.php` (`notify()`), `includes/lib/sms.php`, `admin/sms.php`, `admin/outbox.php`, `cron/send_sms.php` |
 | 14 | Reports & analytics         | Page views per day (chart), bookings, conversion rate, fees received, occupancy, most popular rooms             | `owner/analytics.php` |
 | 15 | Map integration             | Google Maps of the hostel + "Directions to campus" button; distance worked out from GPS coordinates            | `hostel.php`, `owner/hostel_edit.php` |
@@ -186,4 +186,4 @@ hostelfinder/
 
 `campuses`, `users`, `hostels`, `hostel_amenities`, `hostel_images`, `room_types`, `bookings`, `payments`, `reviews`, `conversations`, `messages`, `notifications`, `notification_outbox`, `sms_action_tokens`, `hostel_views`, and for management: `rooms`, `residents`, `rent_payments`, `maintenance_requests`, `expenses`, `announcements`. All tables are explained with comments in `database/schema.sql`.
 
-Booking status flow: `awaiting_payment` → (student pays) → `pending` → (owner confirms) → `confirmed`. Any of these can become `cancelled`.
+Booking status flow: `awaiting_payment` → (student pays) → `confirmed`. If the last bed was taken at that moment, it stays `pending` until the owner confirms or declines. Any of these can become `cancelled`.

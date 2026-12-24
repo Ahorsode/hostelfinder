@@ -86,7 +86,7 @@ final class ArkeselSmsProvider implements SmsProvider
     private function post(array $headers, string $json): array
     {
         if (!function_exists('curl_init')) {
-            throw new RuntimeException('The PHP cURL extension is required to send SMS.');
+            return $this->postWithoutCurl($headers, $json);
         }
         $curl = curl_init('https://sms.arkesel.com/api/v2/sms/send');
         if ($curl === false) {
@@ -111,6 +111,35 @@ final class ArkeselSmsProvider implements SmsProvider
             return ['http_code' => 0, 'body' => ''];
         }
         return ['http_code' => $httpCode, 'body' => $body];
+    }
+
+    /** Same request with plain PHP: on some XAMPP installs the cURL extension does not load inside Apache. */
+    private function postWithoutCurl(array $headers, string $json): array
+    {
+        $headerLines = [];
+        foreach ($headers as $name => $value) {
+            $headerLines[] = $name . ': ' . $value;
+        }
+        $context = stream_context_create([
+            'http' => [
+                'method' => 'POST',
+                'header' => implode("\r\n", $headerLines),
+                'content' => $json,
+                'timeout' => 10,
+                'follow_location' => 0,
+                'ignore_errors' => true,
+            ],
+            'ssl' => ['verify_peer' => true, 'verify_peer_name' => true],
+        ]);
+        $stream = @fopen('https://sms.arkesel.com/api/v2/sms/send', 'rb', false, $context);
+        if ($stream === false) {
+            return ['http_code' => 0, 'body' => ''];
+        }
+        $statusLine = (string) (stream_get_meta_data($stream)['wrapper_data'][0] ?? '');
+        $body = stream_get_contents($stream);
+        fclose($stream);
+        $httpCode = preg_match('~^HTTP/\S+\s+(\d{3})~', $statusLine, $m) ? (int) $m[1] : 0;
+        return ['http_code' => $httpCode, 'body' => $body === false ? '' : $body];
     }
 }
 
@@ -389,8 +418,8 @@ function sms_process_queue(?SmsProvider $provider = null, int $maxMessages = 100
         if (SMS_API_KEY === '') {
             throw new RuntimeException('SMS_API_KEY is required when SMS_DRY_RUN=false.');
         }
-        if ($provider === null && !function_exists('curl_init')) {
-            throw new RuntimeException('The PHP cURL extension is required to send SMS.');
+        if ($provider === null && !function_exists('curl_init') && !in_array('https', stream_get_wrappers(), true)) {
+            throw new RuntimeException('PHP needs the cURL or OpenSSL extension to send SMS.');
         }
         $provider = $provider ?? new ArkeselSmsProvider();
 

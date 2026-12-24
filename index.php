@@ -103,7 +103,7 @@ require __DIR__ . '/includes/header.php';
             <li>
                 <span class="step-no">3</span>
                 <h3>Reserve with MoMo</h3>
-                <p>Pay a small commitment fee (<?= COMMITMENT_FEE_PERCENT ?>% of the yearly price) with MTN MoMo, Telecel Cash, AirtelTigo Money or card. The owner confirms your bed.</p>
+                <p>Pay a small commitment fee (<?= COMMITMENT_FEE_PERCENT ?>% of the yearly price) with MTN MoMo, Telecel Cash, AirtelTigo Money or card. Your bed is confirmed straight away.</p>
             </li>
         </ol>
     </div>

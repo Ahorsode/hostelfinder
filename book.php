@@ -58,7 +58,7 @@ $nav = 'search';
 require __DIR__ . '/includes/header.php';
 ?>
 <section class="container narrow">
-    <ol class="progress-steps"><li class="is-active">1. Booking details</li><li>2. Pay commitment fee</li><li>3. Owner confirms</li></ol>
+    <ol class="progress-steps"><li class="is-active">1. Booking details</li><li>2. Pay commitment fee</li><li>3. Booking confirmed</li></ol>
     <div class="checkout">
         <form method="post" class="card checkout__form">
             <?= csrf_field() ?>
@@ -73,7 +73,7 @@ require __DIR__ . '/includes/header.php';
                 <textarea id="note" name="note" rows="3" maxlength="255" placeholder="e.g. I would like a room on the ground floor."><?= e(old('note')) ?></textarea>
             </div>
             <button class="btn btn--block" type="submit">Continue to payment <?= icon('arrow') ?></button>
-            <p class="muted small">Your bed is held once the owner confirms. If the owner declines, the commitment fee is refunded.</p>
+            <p class="muted small">Your bed is confirmed as soon as you pay. If the owner has to cancel, the commitment fee is refunded.</p>
         </form>
 
         <aside class="card checkout__summary">
